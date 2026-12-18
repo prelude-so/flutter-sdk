@@ -20,13 +20,8 @@ class PreludeFlutterSdk {
   /// // Send dispatchId to your backend
   /// ```
   ///
-  /// Parameters:
-  /// - [sdkKey]: Your Prelude SDK key from the dashboard (required)
-  /// - [requestTimeoutMilliseconds]: Network request timeout in milliseconds (default: 5000)
-  /// - [automaticRetryCount]: Number of automatic retries in case of server error (default: 3)
-  /// - [implementedFeatures]: List of features implemented in your app (e.g., [Features.silentVerification])
-  ///
-  /// Returns a [Future] that resolves to a dispatch ID string.
+  /// [sdkKey] is your Prelude SDK key from the dashboard. [implementedFeatures]
+  /// lists the features your app implements (e.g., [Features.silentVerification]).
   ///
   /// Throws an exception if the request fails due to network issues, timeout, or invalid credentials.
   Future<String> dispatchSignals({
@@ -76,11 +71,7 @@ class PreludeFlutterSdk {
   /// // Send code to your backend to complete verification
   /// ```
   ///
-  /// Parameters:
-  /// - [sdkKey]: Your Prelude SDK key from the dashboard (required)
-  /// - [requestUrl]: The URL received from your backend's verification response (required)
-  ///
-  /// Returns a [Future] that resolves to a verification code string.
+  /// [requestUrl] is the URL received from your backend's verification response.
   ///
   /// Throws an exception if the verification fails.
   Future<String> verifySilent({

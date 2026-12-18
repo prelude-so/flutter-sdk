@@ -17,6 +17,21 @@ dependencies:
 
 > **Important:** You will need the SDK key generated in the [Prelude dashboard](https://app.prelude.so/). The key is shown only once when it is created, so store it securely for later use.
 
+### Android requirements
+
+The minimum Android version is API 24 (Android 7.0). If your app has `minSdk` 24 or 25, turn on core library desugaring in `android/app/build.gradle.kts`. Without it, every dispatch fails on API 24 and 25 devices (the app does not crash):
+
+```kotlin
+android {
+    compileOptions { isCoreLibraryDesugaringEnabled = true }
+}
+dependencies { coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5") }
+```
+
+In a Groovy `android/app/build.gradle`, the option is `coreLibraryDesugaringEnabled true`.
+
+Apps with `minSdk` 26 or higher need no change.
+
 ### Capturing Signals
 
 To collect device signals simply create an instance of `PreludeFlutterSdk` and call `dispatchSignals`.

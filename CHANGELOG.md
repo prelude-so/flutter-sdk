@@ -2,6 +2,20 @@
 
 Prelude Flutter SDK Change Log
 
+## [0.7.0] - 2026-12-18
+
+- Update native Android SDK to version 0.7.0. The minimum Android version is now API 24 (Android 7.0), down from API 26. An app with `minSdk` 24 or 25 must turn on core library desugaring in `android/app/build.gradle.kts`, or every dispatch fails on API 24 and 25 devices (the app does not crash):
+
+  ```kotlin
+  android {
+      compileOptions { isCoreLibraryDesugaringEnabled = true }
+  }
+  dependencies { coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5") }
+  ```
+
+  Apps with `minSdk` 26 or higher need no change. The device name signal is empty on API 24.
+- Silent verification on Android now asks the system to bring up cellular data when the device is on Wi-Fi (native Android SDK 0.6.3).
+
 ## [0.6.2] - 2026-11-19
 
 - Update native iOS SDK to version 0.6.1. It no longer collects the device boot time, and it fixes the CPU architecture signal.
